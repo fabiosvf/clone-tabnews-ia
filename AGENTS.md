@@ -20,3 +20,4 @@ Repositório: https://github.com/fabiosvf/clone-tabnews-ia
 - `npm run lint` — verificar o código com ESLint
 - `npm run format` — formatar o código com Prettier
 - `npm run format:check` — verificar a formatação sem alterar arquivos
+- `npm test` — fazer o build, subir o servidor na porta 3100, rodar os testes com Vitest e desligar o servidor
