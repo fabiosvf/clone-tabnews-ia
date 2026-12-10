@@ -36,7 +36,7 @@ export default async function Home() {
       <Confetti />
 
       <h1 style={{ fontSize: "2.5rem", marginBottom: "1.5rem" }}>
-        🚧 Em Manutenção 🚧
+        🚧 Em Construção 🚧
       </h1>
 
       <p style={{ fontSize: "1.5rem", lineHeight: 1.5 }}>
