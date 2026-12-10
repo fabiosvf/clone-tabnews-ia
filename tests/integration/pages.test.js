@@ -7,8 +7,12 @@ describe("GET /", () => {
     const response = await fetch(`${baseUrl}/`);
     const body = await response.text();
 
+    // Confere o título visível da página (<h1>), e não o HTML inteiro: o
+    // <title> do layout também contém "Em Construção".
+    const heading = body.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1];
+
     expect(response.status).toBe(200);
-    expect(body).toContain("Em Construção");
+    expect(heading).toContain("Em Construção");
   });
 });
 
