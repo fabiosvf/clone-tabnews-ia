@@ -19,9 +19,4 @@ describe("GET /api/v1/status", () => {
     // A própria rota mantém uma única conexão aberta enquanto consulta o banco.
     expect(database.opened_connections).toBe(1);
   });
-
-  // Quebra intencional para validar o plugin do Vitest no ESLint.
-  test("teste sem expect", async () => {
-    await fetch(`${baseUrl}/api/v1/status`);
-  });
 });
