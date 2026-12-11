@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
+import pg from "pg";
 
 const require = createRequire(import.meta.url);
 
@@ -8,6 +9,35 @@ const BASE_URL = `http://localhost:${PORT}`;
 const STARTUP_TIMEOUT_MS = 30_000;
 
 let server;
+
+async function waitForDatabase() {
+  const deadline = Date.now() + STARTUP_TIMEOUT_MS;
+
+  while (true) {
+    const client = new pg.Client({
+      host: process.env.POSTGRES_HOST,
+      port: Number(process.env.POSTGRES_PORT),
+      user: process.env.POSTGRES_USER,
+      password: process.env.POSTGRES_PASSWORD,
+      database: process.env.POSTGRES_DB,
+    });
+
+    try {
+      await client.connect();
+      await client.query("SELECT 1;");
+      return;
+    } catch (error) {
+      if (Date.now() >= deadline) {
+        throw new Error(
+          `O banco de dados não respondeu em ${STARTUP_TIMEOUT_MS}ms: ${error.message}`,
+        );
+      }
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    } finally {
+      await client.end().catch(() => {});
+    }
+  }
+}
 
 async function waitForServer() {
   const deadline = Date.now() + STARTUP_TIMEOUT_MS;
@@ -29,6 +59,12 @@ async function waitForServer() {
 }
 
 export async function setup({ provide }) {
+  // O `next start` só carrega os arquivos .env de produção. Os testes usam o
+  // banco local, então as credenciais vêm do .env.development e são herdadas
+  // pelo processo do servidor.
+  process.loadEnvFile(".env.development");
+  await waitForDatabase();
+
   // Executa o binário do Next diretamente (sem npm/npx no meio) para que o
   // kill no teardown atinja o processo do servidor.
   server = spawn(
