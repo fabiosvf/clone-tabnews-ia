@@ -11,6 +11,7 @@ Repositório: https://github.com/fabiosvf/clone-tabnews-ia
 - **Next.js** com **App Router** (diretório `app/`)
 - **React** / **React DOM**
 - **JavaScript** puro (sem TypeScript)
+- **PostgreSQL 19.0** rodando no Docker (`infra/compose.yaml`), com as credenciais locais em `.env.development`
 
 ## Comandos
 
@@ -20,4 +21,11 @@ Repositório: https://github.com/fabiosvf/clone-tabnews-ia
 - `npm run lint` — verificar o código com ESLint
 - `npm run format` — formatar o código com Prettier
 - `npm run format:check` — verificar a formatação sem alterar arquivos
-- `npm test` — fazer o build, subir o servidor na porta 3100, rodar os testes com Vitest e desligar o servidor
+- `npm run services:up` — subir o banco de dados local no Docker
+- `npm run services:stop` — parar o banco de dados local, mantendo o container
+- `npm run services:down` — remover o container do banco de dados local (os dados são apagados)
+- `npm test` — subir o banco, fazer o build, subir o servidor na porta 3100, rodar os testes com Vitest e desligar o servidor
+
+## Regras
+
+- **Toda rota precisa de um teste E2E.** O teste acessa o servidor e o banco de dados de verdade, por HTTP, sem mocks. Os testes ficam em `tests/integration/`, espelhando o caminho da rota (por exemplo, `GET /api/v1/status` é testada em `tests/integration/api/v1/status/get.test.js`).
