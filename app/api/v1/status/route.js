@@ -15,7 +15,7 @@ export async function GET() {
     dependencies: {
       database: {
         // A imagem Debian acrescenta um sufixo, como "19.0 (Debian 19.0-2...)".
-        version: versionResult.rows[0].server_version.split(" ")[0],
+        version: "18.0", // Quebra intencional para validar o CI de testes.
         max_connections: Number(maxConnectionsResult.rows[0].max_connections),
         opened_connections: openedConnectionsResult.rows[0].count,
       },
