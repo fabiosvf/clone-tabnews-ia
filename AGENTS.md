@@ -11,7 +11,7 @@ Repositório: https://github.com/fabiosvf/clone-tabnews-ia
 - **Next.js** com **App Router** (diretório `app/`)
 - **React** / **React DOM**
 - **JavaScript** puro (sem TypeScript)
-- **PostgreSQL 19.0** rodando no Docker (`infra/compose.yaml`), com as credenciais locais em `.env.development`
+- **PostgreSQL 19.0** rodando no Docker (`infra/compose.yaml`), com as credenciais locais em `.env.development`. Quando a variável `DATABASE_URL` existe (como no Preview da Vercel, com um banco do Neon), ela tem preferência sobre as credenciais separadas e a conexão usa SSL.
 
 ## Comandos
 
