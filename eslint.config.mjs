@@ -23,6 +23,9 @@ const eslintConfig = defineConfig([
     files: ["tests/**"],
     rules: {
       "vitest/no-mocks-import": "error",
+      // Fake timers (vi.useFakeTimers, vi.setSystemTime) ficam liberados: eles
+      // só alteram o relógio do processo de teste, e o servidor e o banco
+      // continuam sendo os de verdade.
       "vitest/no-restricted-vi-methods": [
         "error",
         Object.fromEntries(
@@ -38,8 +41,6 @@ const eslintConfig = defineConfig([
             "spyOn",
             "stubGlobal",
             "stubEnv",
-            "useFakeTimers",
-            "setSystemTime",
           ].map((method) => [method, NO_MOCKS_MESSAGE]),
         ),
       ],
