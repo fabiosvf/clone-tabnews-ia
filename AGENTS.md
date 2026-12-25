@@ -29,3 +29,4 @@ Repositório: https://github.com/fabiosvf/clone-tabnews-ia
 ## Regras
 
 - **Toda rota precisa de um teste E2E.** O teste acessa o servidor e o banco de dados de verdade, por HTTP, sem mocks. Os testes ficam em `tests/integration/`, espelhando o caminho da rota (por exemplo, `GET /api/v1/status` é testada em `tests/integration/api/v1/status/get.test.js`).
+- **Siga o GitHub Flow.** Toda mudança começa numa branch nova criada a partir da `main` atualizada (`git switch main && git pull` antes de `git switch -c <branch>`), e entra na `main` por um pull request. Depois do merge, volte para a `main`, atualize-a e apague a branch local e a remota.
