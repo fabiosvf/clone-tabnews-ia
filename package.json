@@ -23,6 +23,9 @@
     "url": "https://github.com/fabiosvf/clone-tabnews-ia/issues"
   },
   "homepage": "https://github.com/fabiosvf/clone-tabnews-ia#readme",
+  "engines": {
+    "node": "26.x"
+  },
   "dependencies": {
     "next": "16.2.12",
     "pg": "8.23.1",
